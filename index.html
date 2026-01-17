@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوسو 🤍</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Arial', sans-serif;}
+html{scroll-behavior:smooth;} 
+body{overflow-x:hidden;color:#fff;position:relative;}
+
+/* خلفية متدرجة */
+.bg{
+    position:fixed;width:100%;height:100%;
+    background:linear-gradient(120deg,#ff9a9e,#a18cd1,#fad0c4);
+    animation:gradient 10s infinite alternate;
+    z-index:-3;
+}
+@keyframes gradient{0%{filter:hue-rotate(0deg);}100%{filter:hue-rotate(60deg);}}
+
+/* نجوم/قلوب تطير عند النقر */
+.star{position:absolute;font-size:20px;pointer-events:none;animation:floatStar 1.5s ease-out forwards;}
+@keyframes floatStar{0%{opacity:1;transform:translateY(0) scale(1);}100%{opacity:0;transform:translateY(-80px) scale(0.3);}}
+
+/* ايموجيز طايرة */
+.emoji{position:fixed;font-size:22px;opacity:.6;animation:float 12s linear infinite;}
+@keyframes float{from{transform:translateY(100vh) rotate(0deg);}to{transform:translateY(-10vh) rotate(360deg);}}
+
+/* سكشن */
+section{height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;}
+.card{background:rgba(255,255,255,.25);backdrop-filter:blur(15px);padding:35px;border-radius:25px;box-shadow:0 20px 40px rgba(0,0,0,.25);width:100%;max-width:420px;}
+p{font-size:24px;line-height:2;min-height:120px;text-shadow: 1px 1px 4px rgba(0,0,0,0.7);}
+
+/* زر */
+.btn{margin-top:25px;display:inline-block;padding:14px 35px;background:#fff;color:#333;border-radius:35px;text-decoration:none;font-size:17px;animation:pulse 1.5s infinite;cursor:pointer;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7);}70%{box-shadow:0 0 0 20px rgba(255,255,255,0);}100%{box-shadow:0 0 0 0 rgba(255,255,255,0);}}
+
+/* صفحة القفل */
+#lock input{padding:12px;border-radius:25px;border:none;width:80%;margin-top:15px;text-align:center;font-size:16px;}
+#error{margin-top:10px;color:#ffdddd;font-size:14px;}
+
+/* موبايل */
+@media(max-width:600px){p{font-size:20px}.card{padding:30px}}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<!-- ايموجيز -->
+<div class="emoji" style="left:10%">🤍</div>
+<div class="emoji" style="left:30%;animation-delay:3s">✨</div>
+<div class="emoji" style="left:50%;animation-delay:6s">💫</div>
+<div class="emoji" style="left:70%;animation-delay:2s">💖</div>
+<div class="emoji" style="left:90%;animation-delay:5s">🌙</div>
+
+<!-- صفحة القفل -->
+<section id="lock">
+<div class="card">
+    <p>هذا المكان لشخص واحد فقط 🔒</p>
+    <input type="password" id="pass" placeholder="كلمة المرور">
+    <div id="error"></div>
+    <a class="btn" onclick="checkPass()">دخول 🤍</a>
+</div>
+</section>
+
+<!-- صفحة 1 -->
+<section id="one" style="display:none">
+<div class="card">
+    <p id="t1"></p>
+    <a class="btn" href="#two">كمّلي ✨</a>
+</div>
+</section>
+
+<!-- صفحة 2 -->
+<section id="two">
+<div class="card">
+    <p id="t2"></p>
+    <a class="btn" href="#three">بعد شوي 💫</a>
+</div>
+</section>
+
+<!-- صفحة 3 -->
+<section id="three">
+<div class="card">
+    <p id="t3"></p>
+    <a class="btn" href="#four">كمّلي 🤍</a>
+</div>
+</section>
+
+<!-- صفحة 4 الأخيرة -->
+<section id="four">
+<div class="card">
+    <p id="t4">الله يديم علاقتنا<br>ويديم ضحكتك<br>ويخلّي بينا شي<br>ما يقدر الزمن يكسره 🌙</p>
+    <a class="btn" id="boomBtn">اضغطي للمفاجأة 💥💋</a>
+</div>
+</section>
+
+<script>
+// كتابة حرف حرف واضح
+function typeText(id,text,speed=40){
+    let i=0;
+    const el=document.getElementById(id);
+    el.innerHTML="";
+    const interval=setInterval(()=>{
+        el.innerHTML+=text.charAt(i);
+        i++;
+        if(i>=text.length) clearInterval(interval);
+    },speed);
+}
+
+// صفحة القفل
+function checkPass(){
+    const pass=document.getElementById("pass").value;
+    if(pass==="14\\12"){
+        document.getElementById("lock").style.display="none";
+        document.getElementById("one").style.display="flex";
+        typeText("t1","سوسو 🤍\nهذا المكان معمول إلك...\nلأن وجودك فرق أكثر مما بتتخيلي");
+        setTimeout(()=>typeText("t2","في ناس بيدخلوا حياتنا صدفة\nوبصيروا أمان\nوإنتِ منهم 💭"),1500);
+        setTimeout(()=>typeText("t3","ما بوعدك إنو كل الأيام سهلة\nبس بوعدك أختارك\nحتى بالأيام الصعبة 🖤"),3000);
+        setTimeout(()=>typeText("t4","الله يديم علاقتنا\nويديم ضحكتك\nويخلّي بينا شي\nما يقدر الزمن يكسره 🌙"),4500);
+    }else{
+        document.getElementById("error").innerText="كلمة المرور غير صحيحة";
+    }
+}
+
+// نجوم/قلوب تطير عند النقر
+document.body.addEventListener('click',function(e){
+    const star=document.createElement('div');
+    star.className='star';
+    star.style.left=e.clientX+'px';
+    star.style.top=e.clientY+'px';
+    star.textContent=Math.random()<0.5?'⭐':'💖';
+    document.body.appendChild(star);
+    setTimeout(()=>star.remove(),1500);
+});
+
+// انفجار وبوسة للصفحة الأخيرة
+document.getElementById('boomBtn').addEventListener('click', function(){
+    const body = document.body;
+    
+    const boom = document.createElement('div');
+    boom.style.position = 'fixed';
+    boom.style.left = '50%';
+    boom.style.top = '50%';
+    boom.style.transform = 'translate(-50%,-50%)';
+    boom.style.width = '100px';
+    boom.style.height = '100px';
+    boom.style.borderRadius = '50%';
+    boom.style.background = 'radial-gradient(circle, #ff4b2b, #ff416c)';
+    boom.style.boxShadow = '0 0 50px 30px rgba(255,0,0,0.7)';
+    boom.style.zIndex = '100';
+    boom.style.animation = 'explode 1s forwards';
+    body.appendChild(boom);
+    
+    const kiss = document.createElement('div');
+    kiss.textContent = '💋';
+    kiss.style.position = 'fixed';
+    kiss.style.left = '50%';
+    kiss.style.top = '50%';
+    kiss.style.transform = 'translate(-50%,-50%) scale(0)';
+    kiss.style.fontSize = '60px';
+    kiss.style.zIndex = '101';
+    kiss.style.animation = 'kiss 1s forwards';
+    body.appendChild(kiss);
+    
+    setTimeout(()=>{boom.remove();kiss.remove();},1500);
+});
+
+// أنيميشن انفجار وبوسة
+const style = document.createElement('style');
+style.innerHTML=`
+@keyframes explode {
+    0% {transform: translate(-50%,-50%) scale(0);}
+    50% {transform: translate(-50%,-50%) scale(1.5); opacity:1;}
+    100% {transform: translate(-50%,-50%) scale(2); opacity:0;}
+}
+@keyframes kiss {
+    0% {transform: translate(-50%,-50%) scale(0);}
+    50% {transform: translate(-50%,-50%) scale(1.2);}
+    100% {transform: translate(-50%,-50%) scale(1); opacity:1;}
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
